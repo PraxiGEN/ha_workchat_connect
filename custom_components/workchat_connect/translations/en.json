@@ -307,6 +307,8 @@
     }
   },
   "exceptions": {
-    "update_error": "Failed to fetch WeCom API data"
+    "update_error": {
+      "message": "Failed to fetch WeCom API data"
+    }
   }
 }
