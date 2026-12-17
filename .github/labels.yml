@@ -62,6 +62,10 @@
   color: 0075ca
   description: Documentation updates and improvements / 文档更新和改进
 
+- name: 🧹 Chore
+  color: c5def5
+  description: Maintenance changes / 维护性变更（版本、依赖、配置、CI）
+
 - name: stale
   color: cfd3d7
   description: 长期无活动，等待关闭 / Inactive, pending closure
