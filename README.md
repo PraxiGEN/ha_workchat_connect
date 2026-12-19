@@ -27,16 +27,19 @@
 
 本集成尚未进入市场默认列表，需先添加自定义仓库：
 
-1. 进入 **设置 > 市场**（更早版本为 HACS 面板）。
+1. 打开 Home Assistant，进入 **设置 > 市场**。
 2. 点击右上角 **⋮ → 添加自定义仓库**。
 3. 填入 `https://github.com/PraxiGEN/ha_workchat_connect`，类型选 **Integration（集成）**。
-4. 搜索 **WorkChat Connect**，进入详情页点击安装，按提示重启 Home Assistant。
+4. 搜索 **WorkChat Connect**，进入详情页点击安装。
+
+> 安装或更新后仅在 Home Assistant 提示时重启。
 
 ### 手动安装
 
 1. 从 [Release](https://github.com/PraxiGEN/ha_workchat_connect/releases) 下载 `workchat_connect.zip`。
 2. 解压得到 `workchat_connect` 文件夹，放入 `<config>/custom_components/`。
 3. 重启 Home Assistant。
+4. 搜索 **workchat_connect**，进入详情页点击 **安装**。
 
 ## 🔗 更多
 
