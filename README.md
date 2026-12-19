@@ -2,72 +2,50 @@
 
 [![Release](https://img.shields.io/github/v/release/PraxiGEN/ha_workchat_connect)](https://github.com/PraxiGEN/ha_workchat_connect/releases)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/PraxiGEN/ha_workchat_connect/blob/main/LICENSE)
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://www.hacs.xyz/docs/faq/custom_repositories/)
+[![Home Assistant 2026.1.0 or newer](https://img.shields.io/badge/Home%20Assistant-2026.1.0%2B-41bdf5.svg)](https://www.home-assistant.io/)
 
-## 企微通集成允许Home Assistant与企业微信（WorkChat）无缝集成，实现双向通信功能。通过此集成，您可以：  从Home Assistant向企业微信发送各种类型的消息（文本、图片、文件、卡片、模板等）  接收企业微信发送的消息（文本、图片、位置等）  在Home Assistant中展示接收的消息内容和回调信息
+**企微通（WorkChat Connect）** 是 Home Assistant 的企业微信（WorkChat）集成：通过企业微信自建应用实现双向消息通信——从 HA 向企微推送通知与媒体，在 HA 接收企微消息并生成传感器与事件。
 
-## 🌟 功能概览
+## ✨ 核心特性
 
-- 📨 **消息发送**：支持纯文本、Markdown、文本卡片、图文消息（News）以及最新的交互式模版卡片。
-- 📤 **媒体中转**：支持将本地文件/监控抓图上传至企微服务器。
-- 🔄 **双向通信**：既能发送通知，也能通过 Webhook 接收企微消息（文字、语音、图片、位置、菜单点击）。
-- 📊 **传感器集成**：将接收的消息和状态展示为传感器实体。
-- 🔐 **安全验证**：基于 AES-CBC 32位对齐加密，确保你的家居数据在公网传输中绝对安全。
-- 🌐 **代理支持**：通过HTTP代理访问企业微信API，解决动态IP问题。
+- 📨 **多类型消息推送**：`workchat_connect.notify` 服务支持 text、markdown、textcard、template_card、news、image、file、voice、video；另提供 Notify 通知实体（`notify.send_message`，文本消息）。
+- 📤 **媒体中转**：`workchat_connect.upload_media` 将本地文件上传至企业微信（临时素材有效期 3 天）并返回 `media_id`，可用于后续图片 / 文件 / 语音 / 视频消息。
+- 🔄 **双向通信**：接收企业微信回调的文本、语音、图片、位置与菜单点击消息，并触发事件 `workchat_connect_message`、`workchat_connect_media_uploaded`。
+- 📊 **传感器集成**：文本 / 语音 / 图片 / 位置 / 菜单点击消息传感器，以及回调信息、媒体上传诊断传感器；接收的语音文件保存至 `/media/workchat`。
+- 🔐 **安全与诊断**：企业微信 AES-CBC 加密与签名校验；直接访问回调 URL 可查看实时诊断页（Access Token 状态、Agent ID 等）。
+- 🌐 **代理支持**：可选 HTTP 代理访问企业微信 API，适配动态 IP 或隔离网络。
+- 🧩 **多应用并存**：支持配置多个企微应用条目，服务可按 `config_entry_id` 路由；设备名称自动继承企微后台配置的应用名。
 
 ## 📦 安装
 
-### 通过HACS安装（推荐）
+需要 **Home Assistant 2026.1.0** 或更高版本（品牌图标正常显示建议 HA 2026.3+）。
 
-1. 在HACS的"集成"部分，点击右上角的三点菜单
-2. 选择"自定义存储库"
-3. 在存储库字段输入：
-    ```yaml
-   https://github.com/PraxiGEN/ha_workchat_connect
-    ```
-4. 类别选择"集成"
-5. 点击"添加"保存
-6. 在HACS中找到"企微通"集成并点击安装
-7. 重启Home Assistant
+### 通过 HACS / 市场安装（推荐）
+
+> 自 Home Assistant **2026.11** 起，HACS 已内置为系统自带的 **市场（Marketplace）**，位于 **设置 > 市场**；更早版本请先独立安装 [HACS](https://www.hacs.xyz/)。
+
+本集成尚未进入市场默认列表，需先添加自定义仓库：
+
+1. 进入 **设置 > 市场**（更早版本为 HACS 面板）。
+2. 点击右上角 **⋮ → 添加自定义仓库**。
+3. 填入 `https://github.com/PraxiGEN/ha_workchat_connect`，类型选 **Integration（集成）**。
+4. 搜索 **WorkChat Connect**，进入详情页点击安装，按提示重启 Home Assistant。
 
 ### 手动安装
 
-1. 下载最新的: 
-    ```yaml
-   https://github.com/PraxiGEN/ha_workchat_connect
-    ```
-2. 解压并将`workchat_connect`文件夹放入Home Assistant的`custom_components`目录
-3. 重启Home Assistant
+1. 从 [Release](https://github.com/PraxiGEN/ha_workchat_connect/releases) 下载 `workchat_connect.zip`。
+2. 解压得到 `workchat_connect` 文件夹，放入 `<config>/custom_components/`。
+3. 重启 Home Assistant。
 
-## 📖 文档导航
-- [🚀 详细配置与使用教程 (DOCS.md)](md/DOCS.md)
-- [📜 版本更新历史 (CHANGELOG.md)](md/CHANGELOG.md)
+## 🔗 更多
 
-## 🤝 贡献
+- **文档：** [配置与使用指南](md/DOCS.md) | [更新历史](md/CHANGELOG.md)
+- **感谢：** [yzg790787394/workchat_integration](https://github.com/yzg790787394/workchat_integration)（原版深度重构基础）。
+- **贡献：** 欢迎提交 Issues 或 Pull Requests，参与前请阅读 [CONTRIBUTING.md](https://github.com/PraxiGEN/.github/blob/main/CONTRIBUTING.md)。
+- **AI 协作：** 在 AI 编码助手协助下完成开发。
+- **许可：** [MIT](LICENSE)。
 
-欢迎贡献代码、报告问题或提出功能建议！
+## ⭐ 支持
 
-1. 提交Issues：报告问题或功能请求
-2. 提交Pull Requests：贡献代码改进
-3. 项目讨论：分享使用经验或建议
-
-## 📄 许可证
-
-本项目基于MIT许可证开源。详情请查看LICENSE文件。
-
-## ❤️ 支持
-
-如果这个项目对您有帮助，请给项目点个Star ⭐！
-
----
-
-## 兼容版本: 
-
-- **Home Assistant 2026.1+**
-  
-  本集成最低兼容 HA 2026.1 及以上版本。
-
-- **为确保集成品牌图片正确显示，请选择 Home Assistant 2026.3+**
-  
-  为确保品牌图标能够正确显示，建议使用 HA 2026.3 或更高版本。
-  从 2026.3 起，Home Assistant 引入了 custom_integrations 目录与 Brands Proxy API，自定义集成可以在自身目录中直接包含品牌图片。
+如果它帮到了您，欢迎点个 Star，也欢迎分享给需要的朋友。
